@@ -1,0 +1,400 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#eadcff">
+<title>a little message for you 💜</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    min-height: 100%;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #eadcff, #d7baff, #f5eaff);
+    min-height: 100vh;
+    min-height: 100svh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px 16px;
+    overflow-x: hidden;
+    color: #70439b;
+}
+
+.card {
+    background: rgba(255,255,255,0.88);
+    width: 100%;
+    max-width: 430px;
+    padding: clamp(22px, 6vw, 35px);
+    border-radius: 28px;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(110,60,160,0.2);
+    border: 2px solid white;
+    animation: appear 1s ease;
+    position: relative;
+    z-index: 2;
+    margin: auto;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    color: #9b65c9;
+    font-size: clamp(21px, 5vw, 27px);
+    margin-bottom: 12px;
+    line-height: 1.3;
+    overflow-wrap: break-word;
+}
+
+.subtitle {
+    font-size: clamp(12px, 3.5vw, 14px);
+    color: #a582bd;
+    margin-bottom: 25px;
+    line-height: 1.7;
+}
+
+.heart {
+    font-size: clamp(42px, 12vw, 55px);
+    margin-bottom: 15px;
+    animation: beat 1.5s infinite;
+}
+
+@keyframes beat {
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 15px 12px;
+    border: 2px solid #dfc4f6;
+    border-radius: 15px;
+    outline: none;
+    font-size: 16px;
+    text-align: center;
+    margin-bottom: 15px;
+    background: #faf5ff;
+    color: #70439b;
+}
+
+input:focus {
+    border-color: #ae7cda;
+    box-shadow: 0 0 0 3px rgba(174,124,218,0.15);
+}
+
+button {
+    display: block;
+    width: 100%;
+    min-height: 50px;
+    padding: 14px 12px;
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(90deg, #b783e5, #9560c5);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    touch-action: manipulation;
+}
+
+button:hover {
+    box-shadow: 0 5px 15px #d3b0ed;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+#error {
+    color: #d45a91;
+    font-size: 13px;
+    margin-top: 12px;
+    line-height: 1.5;
+}
+
+#messagePage {
+    display: none;
+}
+
+.message {
+    background: #fbf6ff;
+    padding: clamp(16px, 4vw, 22px);
+    border-radius: 20px;
+    line-height: 1.9;
+    font-size: clamp(13px, 3.5vw, 14px);
+    text-align: left;
+    color: #76528f;
+    margin-top: 20px;
+    border: 1px solid #ead7fa;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+.signature {
+    margin-top: 22px;
+    font-size: 14px;
+    color: #a16ac9;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+.music {
+    margin-top: 22px;
+    padding: 15px;
+    background: #f4e9ff;
+    border-radius: 15px;
+    width: 100%;
+}
+
+.music p {
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+audio {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 45px;
+}
+
+.decor {
+    position: fixed;
+    font-size: clamp(17px, 5vw, 22px);
+    opacity: 0.6;
+    pointer-events: none;
+    animation: float 5s infinite ease-in-out;
+    z-index: 1;
+}
+
+@keyframes float {
+    50% {
+        transform: translateY(-20px) rotate(15deg);
+    }
+}
+
+#messagePage .heart {
+    font-size: clamp(38px, 10vw, 45px);
+}
+
+/* SMALL PHONES */
+@media (max-width: 380px) {
+    body {
+        padding: 18px 12px;
+        align-items: flex-start;
+    }
+
+    .card {
+        border-radius: 22px;
+        padding: 23px 17px;
+    }
+
+    .subtitle {
+        margin-bottom: 19px;
+    }
+
+    .message {
+        line-height: 1.8;
+        padding: 15px;
+    }
+
+    .music {
+        padding: 12px;
+    }
+}
+
+/* TABLETS */
+@media (min-width: 600px) {
+    .card {
+        max-width: 480px;
+        padding: 40px;
+    }
+}
+
+/* DESKTOP */
+@media (min-width: 1024px) {
+    .card {
+        max-width: 460px;
+    }
+
+    button:hover {
+        transform: translateY(-2px);
+    }
+}
+
+/* LANDSCAPE PHONES */
+@media (max-height: 500px) and (orientation: landscape) {
+    body {
+        align-items: flex-start;
+        padding-top: 18px;
+        padding-bottom: 18px;
+    }
+
+    .card {
+        max-width: 520px;
+    }
+
+    .heart {
+        margin-bottom: 8px;
+    }
+
+    .subtitle {
+        margin-bottom: 15px;
+    }
+}
+
+/* REDUCE ANIMATION IF PREFERRED */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="decor" style="top:10%;left:8%">💜</div>
+<div class="decor" style="top:20%;right:10%">🌷</div>
+<div class="decor" style="bottom:15%;left:12%">✨</div>
+<div class="decor" style="bottom:10%;right:8%">🎀</div>
+
+<!-- PASSWORD PAGE -->
+<div class="card" id="loginPage">
+
+    <div class="heart">💜</div>
+
+    <h1>hey, pretty girl!</h1>
+
+    <p class="subtitle">
+        i made something special for you.
+        enter the password to open it. 🎀
+    </p>
+
+    <input
+        type="password"
+        id="password"
+        placeholder="enter the secret password"
+        autocomplete="off"
+        aria-label="enter the secret password"
+    >
+
+    <button onclick="checkPassword()">
+        open my little surprise 💌
+    </button>
+
+    <p id="error" aria-live="polite"></p>
+
+</div>
+
+<!-- MESSAGE PAGE -->
+<div class="card" id="messagePage">
+
+    <div class="heart">💗</div>
+
+    <h1>a little message for you</h1>
+
+    <p class="subtitle">
+        please read this until the end. 🌷
+    </p>
+
+    <div class="message">
+yoo mennn, i know i did something wrong last night, and i'm really sorry about don.
+
+kabalo ka i couldn't sleep properly last night because i kept thinking about what i did wrong.
+
+pero men i really really like you men mura mag akoy gi lumay ani Huhuhu, chr.
+
+that's why i made this, so you can see how serious i am about this.
+
+im sorry kaayo men ah😭 love you men😭
+    </div>
+
+    <div class="music">
+        <p>🎧 a little music while you read</p>
+
+        <audio controls loop preload="none">
+            <source src="music.mp3.mp4" type="audio/mpeg">
+            your browser does not support audio.
+        </audio>
+    </div>
+
+    <div class="signature">
+        made with love and sincerity, chr Hahaha 💜
+    </div>
+
+</div>
+
+<script>
+
+const correctPassword = "my future wife";
+
+function checkPassword() {
+
+    const enteredPassword =
+        document.getElementById("password").value;
+
+    const error =
+        document.getElementById("error");
+
+    if (enteredPassword === correctPassword) {
+
+        document.getElementById("loginPage").style.display = "none";
+
+        document.getElementById("messagePage").style.display = "block";
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    } else {
+
+        error.textContent =
+            "oops! wrong password. try again 💗";
+
+    }
+}
+
+document.getElementById("password")
+.addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+        checkPassword();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
